@@ -43,4 +43,4 @@ Removes most of the multi-second freeze when a large raid fires, and the pause w
 [*]With this mod: groups of 47 / 53 generated over 18 s (steps 13 ms on average), quest appeared with a 0.27 / 0.16 s pause; accepting 53 refugees took 35 ms, all walked in over 1.6 s.
 [/list]
 [hr][/hr]
-This mod was developed with the help of AI coding tools (Claude Code). Full source code is included in the Source folder and on [url=https://github.com/ifchen0/DeferredRaidGeneration]GitHub[/url] for review.
+This mod was developed with the help of AI coding tools (Claude Code). Full source code is included in the Source folder for review.

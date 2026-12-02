@@ -3,7 +3,6 @@
   <name>Deferred Raid Generation: No Big-Raid Freeze</name>
   <author>ifchen0</author>
   <packageId>ifchen0.deferredraidgeneration</packageId>
-  <url>https://github.com/ifchen0/DeferredRaidGeneration</url>
   <supportedVersions><li>1.6</li><li>1.7</li></supportedVersions>
   <description>Warning: this mod was written with AI coding tools (Claude Code). It changes when and how raid and quest pawns are created: large groups are generated over several seconds, then the vanilla raid or quest code runs a second time with those pawns. Nothing is stored in your save. Mods that change a raid as it starts (for example its faction or size) may lose that effect on deferred raids; mods that act after the raid arrives are not affected. Handled so far: Breaking News' mechanoid advance. Tested in one late-game colony only. If raids, beggar/refugee quests or Dynamic Diplomacy battles behave oddly, disable this mod before reporting the issue to other mod authors.
 
