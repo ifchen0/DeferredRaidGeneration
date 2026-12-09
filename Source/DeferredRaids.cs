@@ -361,10 +361,15 @@ namespace DeferredRaidGeneration
                 return false;
             if (!(parms.target is Map map))
                 return Skip(worker, "target is not a map");
-            if (parms.quest != null || !parms.questTag.NullOrEmpty())
-                return Skip(worker, "quest raid");
+            // A quest tag is put on the raid's lord for the quest to track; it must exist when the incident returns.
+            if (!parms.questTag.NullOrEmpty())
+                return Skip(worker, "quest-tagged raid");
             if (parms.pawnKind != null || parms.pawnGroups != null || parms.controllerPawn != null)
                 return Skip(worker, "pawns already chosen by the caller");
+            // Quest raids (QuestPart_Incident) only use the quest for the letter, but the caller clears parms.target
+            // right after TryExecute returns, so the deferred raid keeps its own copy.
+            if (parms.quest != null)
+                parms = (IncidentParms)CloneMethod.Invoke(parms, null);
             if (worker.def.requireColonistsPresent && map.mapPawns.FreeColonistsSpawnedCount == 0)
                 return Skip(worker, "no colonists on the map");
             if (WorldDominationCompat.IsClashMap(map))
